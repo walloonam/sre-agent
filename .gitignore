@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+venv/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.local
+
+# Byte-compiled / packaging
+*.egg-info/
+build/
+dist/
+
+# Data
+data/incidents/*.json
+!data/incidents/sample.json
+
+# Logs
+*.log

@@ -1,0 +1,28 @@
+{
+  "id": "inc-sample",
+  "created_at": "2024-01-01T00:00:00Z",
+  "alert_raw": {
+    "status": "firing",
+    "receiver": "sre",
+    "alerts": []
+  },
+  "incident": {
+    "alertname": "SampleAlert",
+    "severity": "info",
+    "summary": "Sample incident for bootstrapping"
+  },
+  "context": {},
+  "metrics_summary": {},
+  "logs_excerpt": [],
+  "rule_analysis_result": {},
+  "final_report": {
+    "summary": "Sample incident bootstrap",
+    "details": {},
+    "recommendations": [],
+    "remediation": []
+  },
+  "final_report_text": "Sample incident bootstrap",
+  "flags": {
+    "dry_run": true
+  }
+}
