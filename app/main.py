@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import router
 from app.analyzers.gemini import GeminiClient
@@ -23,6 +26,19 @@ app = FastAPI(title=settings.app_name)
 app.include_router(router)
 app.state.workflow = None
 app.state.store = None
+
+cors_origins = [o.strip() for o in settings.cors_origins.split(",")] if settings.cors_origins else ["*"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins if cors_origins != ["*"] else ["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+dist_path = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if dist_path.exists():
+    app.mount("/", StaticFiles(directory=dist_path, html=True), name="frontend")
 
 
 @app.on_event("startup")

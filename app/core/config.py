@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     request_timeout: float = Field(8.0, description="HTTP client timeout in seconds")
     request_retries: int = Field(2, description="Number of HTTP retry attempts")
     environment: str = Field("local", description="Deployment environment name")
+    cors_origins: str = Field("*", description="Comma-separated CORS origins")
 
 
 def get_settings() -> Settings:

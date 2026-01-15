@@ -33,6 +33,17 @@ docker-compose up --build
 # 서비스: http://localhost:8000
 ```
 
+## 프론트엔드 (Vite + React)
+- 위치: `frontend/`
+- 개발 서버:
+```bash
+cd frontend
+npm install
+npm run dev  # 기본 http://localhost:5173
+```
+- API 베이스 변경 시 `.env`에 `VITE_API_BASE=http://localhost:8000` 등 설정.
+- 빌드 후 백엔드에서 서빙하려면 `npm run build` 후 `app/main.py`가 자동으로 `frontend/dist`를 정적 경로로 마운트합니다.
+
 ## API 엔드포인트
 - `POST /webhook/alertmanager` — Alertmanager 페이로드 수신
 - `GET /incidents` — 저장된 인시던트 목록
